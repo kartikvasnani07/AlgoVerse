@@ -1,0 +1,292 @@
+@import "@xyflow/react/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 224 71% 4%;
+  --foreground: 210 40% 98%;
+  --card: 226 51% 10%;
+  --card-foreground: 210 40% 98%;
+  --primary: 188 94% 43%;
+  --primary-foreground: 224 71% 4%;
+  --muted: 225 35% 16%;
+  --muted-foreground: 215 20% 72%;
+  --border: 215 35% 22%;
+  --accent: 271 91% 65%;
+  --accent-foreground: 210 40% 98%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #020617;
+  color: hsl(var(--foreground));
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: white;
+}
+
+.glass {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.38));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 80px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(22px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #e0f2fe 0%, #67e8f9 38%, #c084fc 72%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-mask {
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+}
+
+.react-flow__node {
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(15, 23, 42, 0.88);
+  color: #e0f2fe;
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.18);
+}
+
+.react-flow__edge-path {
+  stroke: rgba(34, 211, 238, 0.7);
+  stroke-width: 2;
+}
+
+/* Custom React Flow controls buttons styling */
+.react-flow__controls-button {
+  background-color: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #22d3ee !important;
+  fill: #22d3ee !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+  color: currentColor !important;
+}
+
+/* Beautiful, soothing light theme overrides */
+.light {
+  --background: 210 40% 98%; /* slate-50 */
+  --foreground: 224 71% 4%; /* slate-950 */
+  --card: 0 0% 100%; /* white */
+  --card-foreground: 224 71% 4%;
+  --primary: 188 94% 43%;
+  --primary-foreground: 224 71% 4%;
+  --muted: 210 40% 96.1%; /* slate-100 */
+  --muted-foreground: 215.4 16.3% 46.9%; /* slate-500 */
+  --border: 214.3 31.8% 91.4%; /* slate-200 */
+  --accent: 271 91% 65%;
+  --accent-foreground: 224 71% 4%;
+}
+
+.light body {
+  background: #f1f5f9 !important; /* warm soft slate-100 background */
+  color: #0f172a !important; /* slate-900 */
+}
+
+/* Frosted glass cards look premium and highly visible on light backgrounds */
+.light .glass {
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 16px 40px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: blur(22px);
+}
+
+/* SYSTEMATIC TAILWIND CLASS OVERRIDES */
+
+/* 1. Global text overrides */
+.light .text-white { color: #0f172a !important; }
+.light .text-slate-100 { color: #1e293b !important; }
+.light .text-slate-200 { color: #334155 !important; }
+.light .text-slate-300 { color: #475569 !important; }
+.light .text-slate-400 { color: #475569 !important; }
+.light .text-slate-500 { color: #64748b !important; }
+
+/* 2. Link, header, and buttons color forcing */
+.light a,
+.light button,
+.light select,
+.light textarea {
+  transition: all 0.12s ease-in-out;
+}
+
+.light nav a,
+.light header a,
+.light header button {
+  color: #334155 !important;
+}
+
+.light nav a:hover,
+.light header a:hover,
+.light header button:hover {
+  color: #0f172a !important;
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+.light nav a.bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+/* 3. Cyan and Accent text overrides for high contrast readability on white backgrounds */
+.light .text-cyan-100 { color: #0e7490 !important; }
+.light .text-cyan-200 { color: #0891b2 !important; }
+.light .text-cyan-300 { color: #0d9488 !important; }
+.light .text-cyan-400 { color: #0f766e !important; }
+.light .text-cyan-500 { color: #115e59 !important; }
+.light .text-cyan-100\/80 { color: #475569 !important; }
+.light .text-cyan-200\/80 { color: #475569 !important; }
+.light .text-cyan-300\/80 { color: #475569 !important; }
+
+/* 4. Global hover transitions */
+.light .hover\:text-white:hover { color: #0f172a !important; }
+.light .hover\:bg-white\/10:hover { background-color: rgba(15, 23, 42, 0.06) !important; }
+.light .hover\:border-cyan-300\/40:hover { border-color: rgba(15, 23, 42, 0.18) !important; }
+.light .hover\:border-cyan-300:hover { border-color: #0d9488 !important; }
+
+/* 5. Background overrides */
+.light .bg-slate-950,
+.light .bg-slate-950\/65,
+.light .bg-slate-950\/85,
+.light .bg-slate-950\/75,
+.light .bg-slate-950\/80,
+.light .bg-slate-950\/40,
+.light .bg-slate-950\/95 {
+  background-color: #e2e8f0 !important; /* slate-200 visualizer stage for contrast */
+}
+
+.light .bg-slate-900,
+.light .bg-slate-900\/50,
+.light .bg-slate-900\/80 {
+  background-color: #f1f5f9 !important; /* light slate-100 cards */
+}
+
+.light .bg-slate-800 {
+  background-color: #e2e8f0 !important; /* slate-200 fields */
+}
+
+.light .bg-white\/\[0\.04\] { background-color: rgba(15, 23, 42, 0.03) !important; }
+.light .bg-white\/5 { background-color: rgba(15, 23, 42, 0.04) !important; }
+.light .bg-white\/10 { background-color: rgba(15, 23, 42, 0.08) !important; }
+.light .bg-cyan-300\/10 { background-color: rgba(13, 148, 136, 0.08) !important; }
+
+/* 6. Border overrides */
+.light .border-white\/10 { border-color: rgba(15, 23, 42, 0.08) !important; }
+.light .border-white\/5 { border-color: rgba(15, 23, 42, 0.04) !important; }
+.light .border-cyan-400\/30 { border-color: rgba(13, 148, 136, 0.2) !important; }
+
+/* 7. Text gradient and visualizer heading overrides - deep indigo-to-slate contrast */
+.light h1.bg-clip-text,
+.light h2.bg-clip-text,
+.light h3.bg-clip-text,
+.light span.bg-clip-text,
+.light div.bg-clip-text,
+.light .bg-clip-text,
+.light .text-gradient {
+  background-image: linear-gradient(to right, #1e1b4b, #312e81, #0f172a) !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.light .text-transparent {
+  -webkit-text-fill-color: transparent !important;
+}
+
+.light p.text-cyan-100\/80 {
+  color: #475569 !important; /* Tagline contrast */
+}
+
+/* 8. Custom inputs, textareas, and select elements */
+.light select,
+.light textarea,
+.light input {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+.light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* 9. Sliders */
+.light input[type="range"] {
+  background-color: #cbd5e1 !important;
+  accent-color: #0d9488 !important;
+}
+
+/* 10. Secondary buttons style overrides */
+.light button.bg-secondary,
+.light .bg-secondary {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+.light button.bg-secondary:hover,
+.light .bg-secondary:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* 11. Custom override for visualizer bars so they do not fade into light backgrounds */
+.light [class*="from-blue-600"] {
+  background-image: linear-gradient(to top, #2563eb, #0891b2, #0d9488) !important;
+}
+.light [class*="from-rose-500"] {
+  background-image: linear-gradient(to top, #e11d48, #be123c) !important;
+}
+.light [class*="from-yellow-500"] {
+  background-image: linear-gradient(to top, #ca8a04, #b45309) !important;
+}
+.light [class*="from-emerald-500"] {
+  background-image: linear-gradient(to top, #059669, #047857) !important;
+}
+.light [class*="from-purple-600"] {
+  background-image: linear-gradient(to top, #7c3aed, #6d28d9) !important;
+}
+.light [class*="from-orange-500"] {
+  background-image: linear-gradient(to top, #ea580c, #c2410c) !important;
+}
+
+/* 12. Tabs list styling in Light Mode */
+.light .scrollbar-none button {
+  color: #475569 !important;
+}
+.light .scrollbar-none button:hover {
+  color: #0f172a !important;
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Graph visualizer node adjustments */
+.light .react-flow__node {
+  background: #ffffff !important;
+  border-color: #0891b2 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
